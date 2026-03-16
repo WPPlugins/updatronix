@@ -1,0 +1,37 @@
+// ============================================================================
+// Variables — plugin-specific only (no root equivalent)
+// ============================================================================
+// Use var(--wpds-*) from base/_root.scss in components; see root for tokens.
+
+// Colors (WP/admin/accent — no direct WPDS equivalent)
+$color-accent: var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9));
+$color-accent-hover: var(--wp-components-color-accent-darker-20, var(--wp-admin-theme-color-darker-20, #3858e9));
+$color-accent-active-bg: color-mix(in srgb, var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9)), transparent 96%);
+$wp-color-foreground: var(--wp-components-color-foreground, var(--wpds-color-fg-content-neutral));
+$wp-color-accent: var(--wp-components-color-accent, var(--wp-admin-theme-color, $color-accent));
+
+// Border (plugin-specific; fallback for environments without WPDS)
+$color-border-light: var(--wpds-color-stroke-surface-neutral-weak, #d6e2ed);
+$border-width-thick: 3px;
+$border-radius-none: 0;
+
+// Typography (em-based / no WPDS equivalent)
+$font-size-help: 1.1em;
+$line-height-base: 1.2;
+$line-height-icon: 1;
+
+// Layout (plugin-specific)
+$max-width-container: 1440px;
+$max-width-content: 800px;
+$tab-list-width: 200px;
+$tab-panel-height: calc(100vh - 280px);
+$tab-min-height: 40px;
+$icon-size: 20px;
+$icon-size-lg: 28px;
+
+// Transitions
+$transition-base: all 0.1s ease;
+
+// Grid
+$gap-none: 0;
+$grid-columns-main-sidebar: 1fr;

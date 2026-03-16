@@ -1,0 +1,770 @@
+# Copyright (C) 2026 Quentin Le Duff
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Updatronix 1.0.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/updatronix\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-03-16T16:10:21+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: updatronix\n"
+
+#. Plugin Name of the plugin
+#: updatronix.php
+#: inc/admin/menu.php:21
+#: inc/admin/menu.php:22
+#: inc/admin/menu.php:29
+#: inc/admin/menu.php:54
+msgid "Updatronix"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: updatronix.php
+msgid "https://wordpress.org/plugins/updatronix/"
+msgstr ""
+
+#. Description of the plugin
+#: updatronix.php
+msgid "Manage your WordPress updates with confidence. Control auto-updates, capture technical logs, and route alerts to the right places."
+msgstr ""
+
+#. Author of the plugin
+#: updatronix.php
+msgid "Quentin Le Duff"
+msgstr ""
+
+#. Author URI of the plugin
+#: updatronix.php
+msgid "https://profiles.wordpress.org/quentinldd/"
+msgstr ""
+
+#: inc/admin/links.php:25
+msgid "Open Updatronix settings"
+msgstr ""
+
+#: inc/admin/links.php:26
+#: assets/src/js/components/SettingsPanel.js:82
+#: assets/src/js/pages/SettingsPage.js:89
+#: assets/src/js/pages/SettingsPage.js:92
+msgid "Settings"
+msgstr ""
+
+#: inc/admin/links.php:46
+#: inc/admin/menu.php:68
+msgid "View Updatronix changelog on WordPress.org (opens in a new tab)"
+msgstr ""
+
+#: inc/admin/links.php:47
+msgid "Changelog"
+msgstr ""
+
+#: inc/admin/links.php:52
+msgid "Read Updatronix documentation (opens in a new tab)"
+msgstr ""
+
+#: inc/admin/links.php:53
+msgid "Docs"
+msgstr ""
+
+#: inc/admin/links.php:58
+msgid "Support the development of Updatronix (opens in a new tab)"
+msgstr ""
+
+#: inc/admin/links.php:59
+msgid "Support"
+msgstr ""
+
+#: inc/admin/menu.php:30
+msgid "Updates log"
+msgstr ""
+
+#. translators: %s: plugin version number
+#: inc/admin/menu.php:60
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: inc/admin/menu.php:69
+msgid "What's new?"
+msgstr ""
+
+#: inc/admin/menu.php:79
+msgid "Read the Updatronix documentation (opens in a new tab)"
+msgstr ""
+
+#: inc/admin/menu.php:80
+msgid "Documentation"
+msgstr ""
+
+#: inc/admin/menu.php:85
+msgid "Leave a review for Updatronix on WordPress.org (opens in a new tab)"
+msgstr ""
+
+#: inc/admin/menu.php:86
+msgid "Leave a review"
+msgstr ""
+
+#: inc/admin/menu.php:92
+msgid "Support development (opens in a new tab)"
+msgstr ""
+
+#: inc/admin/menu.php:93
+msgid "Support development"
+msgstr ""
+
+#: inc/admin/menu.php:101
+msgid "Loading your Updatronix settings…"
+msgstr ""
+
+#. translators: 1: decorative heart emoji, 2: author name
+#: inc/admin/menu.php:112
+#, php-format
+msgid "Made with %1$s by %2$s"
+msgstr ""
+
+#: inc/admin/menu.php:123
+msgid "Visit the developer website (opens in a new tab)"
+msgstr ""
+
+#: inc/admin/menu.php:124
+msgid "Developer website"
+msgstr ""
+
+#: inc/admin/menu.php:129
+msgid "View the source code on GitHub (opens in a new tab)"
+msgstr ""
+
+#: inc/admin/menu.php:130
+msgid "Source code"
+msgstr ""
+
+#: inc/classes/ErrorHandler.php:53
+msgid "Unknown item"
+msgstr ""
+
+#: inc/classes/ErrorHandler.php:97
+msgid "Process:"
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: inc/classes/ErrorHandler.php:288
+#, php-format
+msgid "The core update encountered a redirect error (HTTP %d). Check your server configuration."
+msgstr ""
+
+#: inc/classes/Settings.php:265
+#: inc/classes/Settings.php:411
+msgid "The requested log entry could not be found."
+msgstr ""
+
+#: inc/classes/Settings.php:285
+msgid "System"
+msgstr ""
+
+#. translators: %d: WordPress user ID when display name is not available
+#: inc/classes/Settings.php:290
+#, php-format
+msgid "User #%d"
+msgstr ""
+
+#: inc/classes/Settings.php:296
+msgid "Automatic"
+msgstr ""
+
+#: inc/classes/Settings.php:298
+msgid "File upload"
+msgstr ""
+
+#: inc/classes/Settings.php:300
+msgid "Manual"
+msgstr ""
+
+#: inc/classes/Settings.php:305
+#: assets/src/js/components/activityLog/constants.js:19
+msgid "Update"
+msgstr ""
+
+#: inc/classes/Settings.php:306
+#: assets/src/js/components/activityLog/constants.js:20
+msgid "Rollback"
+msgstr ""
+
+#: inc/classes/Settings.php:307
+#: assets/src/js/components/activityLog/constants.js:21
+msgid "Install"
+msgstr ""
+
+#: inc/classes/Settings.php:308
+#: assets/src/js/components/activityLog/constants.js:22
+msgid "Reinstall"
+msgstr ""
+
+#: inc/classes/Settings.php:309
+#: assets/src/js/components/activityLog/constants.js:23
+msgid "Failed"
+msgstr ""
+
+#: inc/classes/Settings.php:310
+#: assets/src/js/components/activityLog/constants.js:24
+msgid "Uninstall"
+msgstr ""
+
+#: inc/classes/Settings.php:316
+#: assets/src/js/components/activityLog/utils.js:58
+msgid "Bulk action"
+msgstr ""
+
+#: inc/classes/Settings.php:318
+#: assets/src/js/components/activityLog/utils.js:61
+msgid "Single action"
+msgstr ""
+
+#: inc/classes/Settings.php:320
+#: inc/classes/Settings.php:370
+#: inc/classes/Settings.php:398
+msgid "—"
+msgstr ""
+
+#. translators: 1: item name, 2: version number
+#: inc/classes/Settings.php:348
+#: assets/src/js/components/activityLog/utils.js:103
+#, php-format,js-format
+msgid "Language pack updated for %1$s %2$s"
+msgstr ""
+
+#: inc/classes/Settings.php:349
+#: inc/classes/Settings.php:357
+#: assets/src/js/components/activityLog/utils.js:104
+#: assets/src/js/components/activityLog/utils.js:112
+msgid "WordPress"
+msgstr ""
+
+#. translators: %s: item name
+#: inc/classes/Settings.php:356
+#: assets/src/js/components/activityLog/utils.js:111
+#, php-format,js-format
+msgid "Language pack updated for %s"
+msgstr ""
+
+#. translators: %s: version number
+#: inc/classes/Settings.php:367
+#: inc/classes/Settings.php:385
+#: inc/classes/Settings.php:393
+#: assets/src/js/components/activityLog/utils.js:120
+#: assets/src/js/components/activityLog/utils.js:136
+#: assets/src/js/components/activityLog/utils.js:143
+#, php-format,js-format
+msgid "v%s"
+msgstr ""
+
+#. translators: 1: previous version number, 2: new version number
+#: inc/classes/Settings.php:376
+#: assets/src/js/components/activityLog/utils.js:128
+#, php-format,js-format
+msgid "v%1$s → v%2$s"
+msgstr ""
+
+#: inc/classes/Settings.php:417
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:285
+msgid "The log entry could not be deleted. Try again or check your database connection."
+msgstr ""
+
+#: inc/classes/Settings.php:485
+msgid "The core auto-update setting is controlled by a constant in your wp-config.php file and cannot be changed here."
+msgstr ""
+
+#: inc/classes/Settings.php:505
+msgid "This plugin was not found on your site. It may have been removed."
+msgstr ""
+
+#: inc/classes/Settings.php:525
+msgid "This theme was not found on your site. It may have been removed."
+msgstr ""
+
+#: inc/classes/UpdateLogger.php:356
+msgid "This update may not have completed. It was logged when the process ended unexpectedly."
+msgstr ""
+
+#: inc/classes/UpdateLogger.php:1089
+msgid "Installed from an uploaded file."
+msgstr ""
+
+#. translators: %s: package download URL
+#: inc/classes/UpdateLogger.php:1250
+#, php-format
+msgid "Downloading the update from %s…"
+msgstr ""
+
+#: inc/classes/UpdateLogger.php:1253
+msgid "Unpacking the update…"
+msgstr ""
+
+#. translators: %s: WordPress version number
+#: inc/classes/UpdateLogger.php:1260
+#, php-format
+msgid "Core update to WordPress %s"
+msgstr ""
+
+#. translators: 1: item name (plugin or theme), 2: version number
+#: inc/classes/UpdateLogger.php:1550
+#, php-format
+msgid "Installed %1$s %2$s"
+msgstr ""
+
+#. translators: 1: item name (plugin or theme), 2: version number
+#: inc/classes/UpdateLogger.php:1554
+#, php-format
+msgid "Uninstalled %1$s %2$s"
+msgstr ""
+
+#. translators: 1: item name (plugin or theme), 2: version number
+#: inc/classes/UpdateLogger.php:1558
+#, php-format
+msgid "Rolled back %1$s to %2$s"
+msgstr ""
+
+#. translators: 1: item name (plugin or theme), 2: version number
+#: inc/classes/UpdateLogger.php:1562
+#, php-format
+msgid "Reinstalled %1$s %2$s (same version)"
+msgstr ""
+
+#. translators: 1: item name (plugin or theme), 2: version number
+#: inc/classes/UpdateLogger.php:1566
+#, php-format
+msgid "Updated %1$s to %2$s"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:117
+msgid "Title"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:125
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:211
+msgid "Version"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:133
+msgid "Category"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:143
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:153
+#: assets/src/js/components/activityLog/LogDetailsContent.js:57
+msgid "Type"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:170
+#: assets/src/js/components/activityLog/LogDetailsContent.js:73
+msgid "Date"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:197
+#: assets/src/js/components/activityLog/LogDetailsContent.js:66
+msgid "Triggered by"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:206
+#: assets/src/js/components/activityLog/LogDetailsContent.js:70
+msgid "Run type"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:214
+msgid "User"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:238
+#: assets/src/js/components/activityLog/LogDetailsContent.js:62
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:191
+msgid "Status"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:257
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:258
+msgid "View details"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:272
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:273
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:314
+msgid "Delete log"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:284
+msgid "Log deleted."
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:300
+msgid "Delete this log entry permanently? This action cannot be undone."
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:307
+msgid "Cancel"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:356
+msgid "Update logging is off. Turn it on in Settings to keep a history of updates."
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:380
+#: assets/src/js/pages/SettingsPage.js:75
+#: assets/src/js/pages/SettingsPage.js:78
+msgid "Update logs"
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:383
+msgid "Browse recent WordPress, plugin, theme, and translation updates."
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:399
+msgid "No update logs yet. Logs will appear here after the next update."
+msgstr ""
+
+#: assets/src/js/components/activityLog/ActivityLogPanel.js:404
+msgid "Search logs"
+msgstr ""
+
+#: assets/src/js/components/activityLog/constants.js:12
+msgid "Core:"
+msgstr ""
+
+#: assets/src/js/components/activityLog/constants.js:13
+msgid "Plugin:"
+msgstr ""
+
+#: assets/src/js/components/activityLog/constants.js:14
+msgid "Theme:"
+msgstr ""
+
+#: assets/src/js/components/activityLog/constants.js:15
+msgid "Translation:"
+msgstr ""
+
+#: assets/src/js/components/activityLog/constants.js:25
+msgid "Delete"
+msgstr ""
+
+#: assets/src/js/components/activityLog/LogDetailsContent.js:46
+msgid "Loading log details…"
+msgstr ""
+
+#: assets/src/js/components/activityLog/LogDetailsContent.js:56
+#: assets/src/js/components/activityLog/utils.js:74
+msgid "Item"
+msgstr ""
+
+#: assets/src/js/components/activityLog/LogDetailsContent.js:59
+msgid "Action"
+msgstr ""
+
+#: assets/src/js/components/activityLog/LogDetailsContent.js:63
+msgid "From version"
+msgstr ""
+
+#: assets/src/js/components/activityLog/LogDetailsContent.js:64
+msgid "To version"
+msgstr ""
+
+#: assets/src/js/components/activityLog/LogDetailsContent.js:79
+msgid "Summary"
+msgstr ""
+
+#: assets/src/js/components/activityLog/LogDetailsContent.js:101
+msgid "Process details"
+msgstr ""
+
+#: assets/src/js/components/activityLog/LogDetailsContent.js:116
+msgid "Advanced details"
+msgstr ""
+
+#: assets/src/js/components/activityLog/LogDetailsContent.js:132
+msgid "No additional details are available for this log entry."
+msgstr ""
+
+#: assets/src/js/components/activityLog/utils.js:8
+msgctxt "empty value fallback"
+msgid "—"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/AutoUpdatesPanel.js:47
+msgid "Loading auto-update settings…"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/AutoUpdatesPanel.js:55
+#: assets/src/js/pages/SettingsPage.js:82
+#: assets/src/js/pages/SettingsPage.js:85
+msgid "Auto-updates"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/AutoUpdatesPanel.js:58
+msgid "Choose which parts of your site update automatically: core, plugins, themes, and translations."
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/AutoUpdatesPanel.js:89
+msgid "Themes"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/AutoUpdatesPanel.js:90
+msgid "Theme"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/AutoUpdatesPanel.js:91
+msgid "Search themes"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/AutoUpdatesPanel.js:103
+msgid "Plugins"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/AutoUpdatesPanel.js:104
+msgid "Plugin"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/AutoUpdatesPanel.js:105
+msgid "Search plugins"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ConstantNotices.js:14
+msgid "WP_AUTO_UPDATE_CORE is set in your wp-config.php file. It controls which core updates run automatically, and this setting cannot be changed here."
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ConstantNotices.js:18
+msgid "AUTOMATIC_UPDATER_DISABLED is set to true in your wp-config.php file. All automatic updates are turned off."
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ConstantNotices.js:22
+msgid "DISALLOW_FILE_MODS is set to true in your wp-config.php file. WordPress cannot change any files, so all automatic updates are blocked."
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ConstantNotices.js:26
+msgid "DISABLE_WP_CRON is set to true in your wp-config.php file. Automatic updates use WP-Cron and will not run unless you have set up an external cron job."
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/CoreSection.js:37
+msgid "Minor releases only (default — e.g. 6.4.1 to 6.4.2)"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/CoreSection.js:44
+msgid "All releases — major and minor (e.g. 6.4 to 6.5)"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/CoreSection.js:51
+msgid "Disabled — no automatic core updates"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/CoreSection.js:60
+msgid "Core updates"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/CoreSection.js:68
+msgid "Core auto-update mode"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/CoreSection.js:75
+msgid "A constant in your wp-config.php file controls this setting. To change it, edit that file directly."
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:112
+msgid "Auto-update"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:118
+msgid "Automatic updates are not available for this item (e.g. not from WordPress.org)."
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:123
+msgid "Unavailable"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:135
+msgid "Disable auto-update"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:139
+msgid "Enable auto-update"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:196
+msgid "Active"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:200
+msgid "Inactive"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:224
+msgid "Description"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:237
+msgid "Details"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/ItemsDataViewSection.js:246
+msgid "View"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/TranslationsSection.js:43
+msgid "Translations"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/TranslationsSection.js:52
+msgid "Automatic translation updates"
+msgstr ""
+
+#: assets/src/js/components/autoUpdates/TranslationsSection.js:53
+msgid "WordPress updates translations automatically by default. Turn this off to stop automatic translation downloads."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:24
+msgid "Core (WordPress) updates"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:25
+msgid "WordPress core update emails: success, failure, manual, and critical."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:32
+msgid "Plugin and theme updates"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:33
+msgid "WordPress sends one combined email for plugin and theme auto-updates (success, fail, or mixed)."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:40
+msgid "Debug email (detailed report)"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:41
+msgid "Development-style report with core, plugin, theme, and translation results. WordPress normally sends this only on development versions; enable here to receive it on any site."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:48
+msgid "Recovery mode (technical email)"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:49
+msgid "WordPress recovery mode technical email when the site enters recovery mode."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:85
+msgid "Set up logging, choose how long to keep records, and manage email notifications."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:93
+msgid "Update logging"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:97
+msgid "Record all updates"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:98
+msgid "Keep a record of all core, plugin, theme, and translation updates."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:116
+msgid "Keep logs for (days)"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:117
+msgid "Logs older than this number of days are automatically removed once a day."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:139
+msgid "Update notifications"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:143
+msgid "Manage update notifications"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:144
+msgid "When on, WordPress built-in update emails are sent to the address you choose below. Use the checkboxes to pick which types of updates you want to hear about."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:163
+msgid "Send notifications to"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:164
+msgid "Update emails will go to this address instead of the default admin email."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:176
+msgid "admin@example.com"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:180
+msgid "Notification types"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:183
+msgid "Choose which update types trigger emails. You receive one email per run: the detailed report when available, otherwise the standard WordPress summary. Options match WordPress’s own update email behaviour."
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:212
+msgid "Saving…"
+msgstr ""
+
+#: assets/src/js/components/SettingsPanel.js:213
+msgid "Save settings"
+msgstr ""
+
+#: assets/src/js/hooks/useAutoUpdates.js:33
+msgid "Your auto-update settings could not be loaded. Try refreshing the page."
+msgstr ""
+
+#: assets/src/js/hooks/useAutoUpdates.js:58
+msgid "Core auto-update setting saved."
+msgstr ""
+
+#: assets/src/js/hooks/useAutoUpdates.js:63
+msgid "The core auto-update setting could not be saved. Check your connection and try again."
+msgstr ""
+
+#: assets/src/js/hooks/useAutoUpdates.js:88
+msgid "The plugin auto-update setting could not be changed. Try again."
+msgstr ""
+
+#: assets/src/js/hooks/useAutoUpdates.js:113
+msgid "The theme auto-update setting could not be changed. Try again."
+msgstr ""
+
+#: assets/src/js/hooks/useAutoUpdates.js:136
+msgid "Translation auto-update setting saved."
+msgstr ""
+
+#: assets/src/js/hooks/useAutoUpdates.js:141
+msgid "The translation auto-update setting could not be changed. Try again."
+msgstr ""
+
+#: assets/src/js/hooks/useAutoUpdates.js:165
+msgid "The notice could not be dismissed. Try again."
+msgstr ""
+
+#: assets/src/js/hooks/useLogs.js:35
+msgid "Your update logs could not be loaded. Try refreshing the page."
+msgstr ""
+
+#: assets/src/js/hooks/usePluginSettings.js:74
+msgid "Settings saved successfully."
+msgstr ""
+
+#: assets/src/js/hooks/usePluginSettings.js:78
+msgid "Your settings were saved, but the server did not return the updated values. Refresh the page to confirm."
+msgstr ""
+
+#: assets/src/js/hooks/usePluginSettings.js:87
+msgid "Your settings could not be saved. Check your connection and try again."
+msgstr ""
+
+#: assets/src/js/pages/SettingsPage.js:68
+msgid "Updatronix settings sections"
+msgstr ""
