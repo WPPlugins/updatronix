@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 
 add_action('admin_menu', 'updatronix_add_option_page');
 /**
- * Adds Updatronix under Tools and a link under Dashboard > Updatronix.
+ * Add Updatronix under Tools and a link under Dashboard > Updatronix.
  *
  * @return void
  */
@@ -20,22 +20,22 @@ function updatronix_add_option_page(): void {
     add_management_page(
         __('Updatronix', 'updatronix'),
         __('Updatronix', 'updatronix'),
-        'manage_options',
+        UPDATRONIX_CAP_MANAGE,
         'updatronix',
         'updatronix_options_page'
     );
     add_submenu_page(
         'index.php',
         __('Updatronix', 'updatronix'),
-        __('Updates log', 'updatronix'),
-        'manage_options',
+        __('Update logs', 'updatronix'),
+        UPDATRONIX_CAP_MANAGE,
         'updatronix',
         'updatronix_options_page'
     );
 }
 
 /**
- * Outputs Updatronix settings page (shell; React app mounts in #updatronix-settings).
+ * Output Updatronix settings page (shell; React app mounts in #updatronix-settings).
  *
  * @return void
  */
@@ -82,7 +82,7 @@ function updatronix_options_page(): void {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="<?php echo esc_attr__('View Updatronix changelog on WordPress.org (opens in a new tab)', 'updatronix'); ?>">
-                                    <?php echo esc_html__('What\'s new?', 'updatronix'); ?>
+                                    <?php echo esc_html__('Changelog', 'updatronix'); ?>
                                 </a>
                             </p>
                         <?php } ?>
@@ -122,7 +122,7 @@ function updatronix_options_page(): void {
                         target="_blank"
                         rel="noopener noreferrer"
                         class="components-button is-next-40px-default-size is-primary is-small"
-                        aria-label="<?php echo esc_attr__('Support development (opens in a new tab)', 'updatronix'); ?>">
+                        aria-label="<?php echo esc_attr__('Support Updatronix development (opens in a new tab)', 'updatronix'); ?>">
                             <?php echo esc_html__('Support development', 'updatronix'); ?> <span aria-hidden="true">☕</span>
                         </a>
                     </p>

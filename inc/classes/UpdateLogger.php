@@ -1,9 +1,10 @@
 <?php
 
 /**
- * Update logger: observes and logs core/plugin/theme/translation updates. Hooks into
- * WordPress update flow only to add version_before to transients for audit logging
- * when updates complete. It does not modify or block updates.
+ * Update logger: observes and logs core/plugin/theme/translation updates
+ *
+ * Hooks into the WordPress update flow only to add version_before to transients
+ * for audit logging when updates complete. It does not modify or block updates.
  *
  * @package updatronix
  */
@@ -12,6 +13,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once __DIR__ . '/CoreUpdateLogVersions.php';
+
+/**
+ * Observe WordPress update hooks and write audit log entries.
+ */
 final class Updatronix_Update_Logger {
     /**
      * Register hooks for update events.
@@ -154,7 +160,7 @@ final class Updatronix_Update_Logger {
     }
 
     /**
-     * Whether fallback logging should skip this event because it was already finalized.
+     * Determine whether fallback logging should skip this event because it was already finalized.
      *
      * @param string $event_key Event key.
      * @return bool
@@ -167,7 +173,7 @@ final class Updatronix_Update_Logger {
     }
 
     /**
-     * Whether we are currently in an automatic update context.
+     * Check whether the current request is an automatic update context.
      *
      * @return bool
      */
@@ -176,7 +182,7 @@ final class Updatronix_Update_Logger {
     }
 
     /**
-     * Set automatic-update flag (EUM-style).
+     * Set the automatic-update flag when a pre_auto_update action fires.
      *
      * @return void
      */
@@ -317,7 +323,7 @@ final class Updatronix_Update_Logger {
     }
 
     /**
-     * On shutdown: log any pending updates that were not logged (e.g. fatal error).
+     * Flush any pending updates not logged during normal processing (e.g. after a fatal error).
      *
      * @return void
      */
@@ -463,34 +469,14 @@ final class Updatronix_Update_Logger {
                             continue;
                         }
                         $name = 'WordPress';
-                        $version_before = get_option(self::OPTION_CORE_VERSION_BEFORE, '');
-                        $version_after = get_bloginfo('version');
                         if (isset(self::$pending_logs['core']['core'])) {
                             $pending_core = self::$pending_logs['core']['core'];
-                            $version_before = (string) ($pending_core['version_before'] ?? $version_before);
-                            $version_after = (string) ($pending_core['version_after'] ?: $version_after);
                             $event_key = (string) ($pending_core['event_key'] ?? $event_key);
                         }
-                        $core_success = isset($result->result) && !is_wp_error($result->result);
-                        if ($core_success && is_object($item)) {
-                            if (is_string($result->result) && $result->result !== '') {
-                                $version_after = $result->result;
-                            } else {
-                                $offer_after = '';
-                                if (isset($item->current) && $item->current !== '') {
-                                    $offer_after = (string) $item->current;
-                                } elseif (isset($item->version) && $item->version !== '') {
-                                    $offer_after = (string) $item->version;
-                                }
-                                if ($offer_after !== '') {
-                                    $version_after = $offer_after;
-                                }
-                            }
-                            if ($version_before === '' && isset($item->partial_version) && $item->partial_version !== '') {
-                                $version_before = (string) $item->partial_version;
-                            }
-                        }
-                        $action_type = self::resolve_action_type($version_before, $version_after, 'update');
+                        $resolved = self::resolve_core_versions_for_activity_log(true, $result, $item);
+                        $version_before = $resolved['version_before'];
+                        $version_after = $resolved['version_after'];
+                        $action_type = $resolved['action_type'];
                     }
                 }
                 if (self::should_skip_event($event_key)) {
@@ -499,9 +485,11 @@ final class Updatronix_Update_Logger {
                 if (isset($result->result) && is_wp_error($result->result)) {
                     $status = 'error';
                 }
-                if (isset($result->messages) && is_array($result->messages)) {
-                    $notes = implode("\n", array_map('strip_tags', $result->messages));
-                }
+                $messages = isset($result->messages) && is_array($result->messages) ? $result->messages : [];
+                $notes = Updatronix_Automatic_Update_Result_Notes::merge_skin_messages_with_wp_result(
+                    $messages,
+                    $result->result ?? null
+                );
                 Updatronix_Logger::log(
                     $type === 'translation' ? 'translation' : $type,
                     $action_type,
@@ -537,18 +525,59 @@ final class Updatronix_Update_Logger {
         }
     }
 
+    /**
+     * Option key for storing the core version before an update.
+     *
+     * @var string
+     */
     private const OPTION_CORE_VERSION_BEFORE = 'updatronix_core_version_before';
+
+    /**
+     * Option key for storing plugin versions before an update.
+     *
+     * @var string
+     */
     private const OPTION_PLUGIN_VERSIONS_BEFORE = 'updatronix_plugin_versions_before';
+
+    /**
+     * Option key for plugin versions keyed by main file basename.
+     *
+     * @var string
+     */
     private const OPTION_PLUGIN_VERSIONS_BEFORE_BY_MAINFILE = 'updatronix_plugin_versions_before_by_mainfile';
+
+    /**
+     * Option key for storing theme versions before an update.
+     *
+     * @var string
+     */
     private const OPTION_THEME_VERSIONS_BEFORE = 'updatronix_theme_versions_before';
 
-    /** @var array<string> Collected core update feedback (update_feedback filter). */
+    /**
+     * Option keys used for pre-update snapshots; removed on plugin uninstall.
+     *
+     * @return list<string>
+     */
+    public static function snapshot_option_keys_for_uninstall(): array {
+        return [
+            self::OPTION_CORE_VERSION_BEFORE,
+            self::OPTION_PLUGIN_VERSIONS_BEFORE,
+            self::OPTION_PLUGIN_VERSIONS_BEFORE_BY_MAINFILE,
+            self::OPTION_THEME_VERSIONS_BEFORE,
+        ];
+    }
+
+    /**
+     * Collected core update feedback (update_feedback filter).
+     *
+     * @var array<string>
+     */
     private static array $core_feedback = [];
 
     /** Package URL for core (to build "Downloading from..." step). */
     private static string $core_package_url = '';
 
-    /** Whether we started an output buffer to capture WordPress feedback (plugin/theme manual flow). */
+    /** Whether an output buffer is active to capture WordPress feedback (plugin/theme manual flow). */
     private static bool $feedback_ob_started = false;
 
     /** Output buffer level of the feedback buffer started by this class. */
@@ -560,19 +589,19 @@ final class Updatronix_Update_Logger {
     /** Captured feedback from WordPress show_message() during the last run (plugin/theme). */
     private static string $captured_feedback = '';
 
-    /** Accumulated output from bulk upgrade runs (bulk skin flushes the OB per item; we capture via callback). */
+    /** Accumulated output from bulk upgrade runs (bulk skin flushes the OB per item; captured via callback). */
     private static string $captured_bulk_feedback = '';
 
-    /** Set by bulk OB callback when skin flushed so we start a new buffer in upgrader_pre_download. */
+    /** Set by bulk OB callback when skin flushed so a new buffer starts in upgrader_pre_download. */
     private static bool $bulk_flush_happened = false;
 
-    /** True when we started an OB in upgrader_pre_download to capture post-flush feedback (Downloading…, etc.). */
+    /** True when an OB started in upgrader_pre_download to capture post-flush feedback (Downloading…, etc.). */
     private static bool $post_flush_ob_started = false;
 
     /** Output buffer level of the post-flush buffer started by this class. */
     private static ?int $post_flush_ob_level = null;
 
-    /** Callable for ob_start used in bulk flow so we can re-start OB after each flush. */
+    /** Callable for ob_start used in bulk flow to re-start OB after each flush. */
     private static ?\Closure $feedback_ob_callback = null;
 
     /**
@@ -873,16 +902,21 @@ final class Updatronix_Update_Logger {
             return $value;
         }
 
-        if (!function_exists('get_plugins')) {
+        if (!function_exists('get_plugin_data')) {
             require_once ABSPATH . 'wp-admin/includes/plugin.php';
         }
 
-        $all_plugins = get_plugins();
         foreach (array_keys($value->response) as $file) {
-            if (isset($all_plugins[$file]['Version'])) {
-                if (!isset($value->response[$file]->version_before)) {
-                    $value->response[$file]->version_before = $all_plugins[$file]['Version'];
-                }
+            if (isset($value->response[$file]->version_before)) {
+                continue;
+            }
+            $path = WP_PLUGIN_DIR . '/' . $file;
+            if (!is_readable($path)) {
+                continue;
+            }
+            $data = get_plugin_data($path, false, false);
+            if (!empty($data['Version'])) {
+                $value->response[$file]->version_before = $data['Version'];
             }
         }
 
@@ -1036,10 +1070,10 @@ final class Updatronix_Update_Logger {
     }
 
     /**
-     * Fired when an update process completes.
+     * Handle completion of an update process.
      *
-     * @param WP_Upgrader $upgrader Upgrader instance.
-     * @param array<string, mixed> $options Array of item type, action, etc.
+     * @param WP_Upgrader          $upgrader Upgrader instance.
+     * @param array<string, mixed> $options  Array of item type, action, etc.
      * @return void
      */
     public static function on_upgrader_process_complete(WP_Upgrader $upgrader, array $options): void {
@@ -1115,7 +1149,8 @@ final class Updatronix_Update_Logger {
         if ($type === 'core' && $action === 'update') {
             if ($performed_as === 'automatic') {
                 if (isset(self::$pending_logs['core']['core'])) {
-                    self::$pending_logs['core']['core']['version_after'] = get_bloginfo('version');
+                    $pending_after = (string) (self::$pending_logs['core']['core']['version_after'] ?? '');
+                    self::$pending_logs['core']['core']['version_after'] = self::resolve_core_version_after_for_log($pending_after);
                     self::$pending_logs['core']['core']['message'] = $process_message;
                     Updatronix_UpdateLogState::store_pending(
                         (string) self::$pending_logs['core']['core']['event_key'],
@@ -1242,12 +1277,118 @@ final class Updatronix_Update_Logger {
     }
 
     /**
+     * Read $wp_version from wp-includes/version.php without relying on the in-memory global.
+     *
+     * After Core_Upgrader finishes, the file on disk matches the new release, but
+     * get_bloginfo('version') still returns the $wp_version loaded at bootstrap.
+     *
+     * @return string Version string, or empty if the file is missing or not parseable.
+     */
+    private static function get_installed_core_version_from_disk(): string {
+        if (!defined('ABSPATH') || !defined('WPINC')) {
+            return '';
+        }
+        $path = ABSPATH . WPINC . '/version.php';
+        if (!is_readable($path)) {
+            return '';
+        }
+        $contents = file_get_contents($path);
+        if ($contents === false || $contents === '') {
+            return '';
+        }
+
+        return Updatronix_Core_Update_Log_Versions::parse_wp_version_from_file_contents($contents);
+    }
+
+    /**
+     * Resolved post-update core version: on-disk install first, then transient target, then get_bloginfo().
+     *
+     * @param string $pending_target_version Target from update_core at download time (may be empty).
+     * @return string
+     */
+    private static function resolve_core_version_after_for_log(string $pending_target_version = ''): string {
+        return Updatronix_Core_Update_Log_Versions::resolve_core_version_after_triple(
+            self::get_installed_core_version_from_disk(),
+            $pending_target_version,
+            (string) get_bloginfo('version')
+        );
+    }
+
+    /**
+     * Resolve core version_before, version_after, and action_type for the activity log.
+     *
+     * Manual completion (`upgrader_process_complete` → `log_core_update`) and automatic
+     * completion (`automatic_updates_complete`) share this entry point so the two paths stay aligned.
+     *
+     * @param bool        $automatic_completion True when building values from `log_automatic_updates` (WP result objects).
+     * @param object|null $result               Automatic update result object (automatic path only).
+     * @param object|null $item                 Update offer item from `$result->item` (automatic path only).
+     * @return array{version_before: string, version_after: string, action_type: string}
+     */
+    private static function resolve_core_versions_for_activity_log(bool $automatic_completion, ?object $result = null, ?object $item = null): array {
+        if (!$automatic_completion) {
+            $pending_after = '';
+            if (isset(self::$pending_logs['core']['core']['version_after'])) {
+                $pending_after = (string) self::$pending_logs['core']['core']['version_after'];
+            }
+            $version_before = (string) get_option(self::OPTION_CORE_VERSION_BEFORE, '');
+            $version_after = self::resolve_core_version_after_for_log($pending_after);
+
+            return [
+                'version_before' => $version_before,
+                'version_after' => $version_after,
+                'action_type' => Updatronix_Core_Update_Log_Versions::resolve_action_type($version_before, $version_after, 'update'),
+            ];
+        }
+
+        $version_before = (string) get_option(self::OPTION_CORE_VERSION_BEFORE, '');
+        $version_after = (string) get_bloginfo('version');
+        if (isset(self::$pending_logs['core']['core'])) {
+            $pending_core = self::$pending_logs['core']['core'];
+            $version_before = (string) ($pending_core['version_before'] ?? $version_before);
+            $version_after = (string) ($pending_core['version_after'] ?: $version_after);
+        }
+        $core_success = $result !== null && isset($result->result) && !is_wp_error($result->result);
+        if ($core_success && is_object($item)) {
+            if (is_string($result->result) && $result->result !== '') {
+                $version_after = $result->result;
+            } else {
+                $offer_after = '';
+                if (isset($item->current) && $item->current !== '') {
+                    $offer_after = (string) $item->current;
+                } elseif (isset($item->version) && $item->version !== '') {
+                    $offer_after = (string) $item->version;
+                }
+                if ($offer_after !== '') {
+                    $version_after = $offer_after;
+                }
+            }
+            if ($version_before === '' && isset($item->partial_version) && $item->partial_version !== '') {
+                $version_before = (string) $item->partial_version;
+            }
+        }
+        if ($core_success) {
+            $disk_ver = self::get_installed_core_version_from_disk();
+            if ($disk_ver !== '') {
+                $version_after = $disk_ver;
+            }
+        }
+
+        return [
+            'version_before' => $version_before,
+            'version_after' => $version_after,
+            'action_type' => Updatronix_Core_Update_Log_Versions::resolve_action_type($version_before, $version_after, 'update'),
+        ];
+    }
+
+    /**
      * Log WordPress core update or downgrade.
      *
      * @param WP_Upgrader $upgrader        Upgrader instance (for process message).
-     * @param string     $process_message Optional process log (e.g. from skin).
-     * @param string     $trace           Optional call stack trace.
-     * @param string     $performed_as    manual or automatic.
+     * @param string      $process_message Optional process log (e.g. from skin).
+     * @param string      $trace           Optional call stack trace.
+     * @param string      $performed_as    manual or automatic.
+     * @param string      $event_key       Canonical event key for deduplication.
      * @return void
      */
     private static function log_core_update(WP_Upgrader $upgrader, string $process_message = '', string $trace = '', string $performed_as = 'manual', string $event_key = ''): void {
@@ -1256,9 +1397,10 @@ final class Updatronix_Update_Logger {
             $event_key = self::build_event_key('core', 'core');
         }
 
-        $version_before = get_option(self::OPTION_CORE_VERSION_BEFORE, '');
-        $version_after = get_bloginfo('version');
-        $action_type = self::resolve_action_type($version_before, $version_after, 'update');
+        $resolved = self::resolve_core_versions_for_activity_log(false);
+        $version_before = $resolved['version_before'];
+        $version_after = $resolved['version_after'];
+        $action_type = $resolved['action_type'];
 
         $steps = self::$core_feedback;
         if (self::$core_package_url !== '') {
@@ -1374,37 +1516,16 @@ final class Updatronix_Update_Logger {
     }
 
     /**
-     * Resolve action type: downgrade, same_version, or update.
-     *
-     * @param string $version_before Previous version.
-     * @param string $version_after  Current version.
-     * @param string $default        Default when versions not comparable (e.g. update).
-     * @return string One of: downgrade, same_version, update.
-     */
-    private static function resolve_action_type(string $version_before, string $version_after, string $default = 'update'): string {
-        if ($version_before !== '' && $version_after !== '') {
-            $cmp = version_compare($version_after, $version_before);
-            if ($cmp < 0) {
-                return 'downgrade';
-            }
-            if ($cmp === 0) {
-                return 'same_version';
-            }
-        }
-
-        return $default;
-    }
-
-    /**
      * Log plugin update/install/downgrade.
      *
-     * @param string       $plugin_file     Plugin file path.
-     * @param string       $action          update or install.
-     * @param WP_Upgrader  $upgrader        Upgrader instance.
-     * @param string       $process_message Optional process log (e.g. from skin).
-     * @param string       $trace           Optional call stack trace.
-     * @param string       $performed_as    manual or automatic.
-     * @param string       $update_context  bulk or single (empty for legacy).
+     * @param string      $plugin_file     Plugin file path.
+     * @param string      $action          update or install.
+     * @param WP_Upgrader $upgrader        Upgrader instance.
+     * @param string      $process_message Optional process log (e.g. from skin).
+     * @param string      $trace           Optional call stack trace.
+     * @param string      $performed_as    manual or automatic.
+     * @param string      $update_context  bulk or single (empty for legacy).
+     * @param string      $event_key       Canonical event key for deduplication.
      * @return void
      */
     private static function log_plugin_update(string $plugin_file, string $action, WP_Upgrader $upgrader, string $process_message = '', string $trace = '', string $performed_as = 'manual', string $update_context = '', string $event_key = ''): void {
@@ -1440,7 +1561,7 @@ final class Updatronix_Update_Logger {
             $slug = $plugin_file;
         }
 
-        $action_type = $action === 'install' ? 'install' : self::resolve_action_type($version_before, $version_after, 'update');
+        $action_type = $action === 'install' ? 'install' : Updatronix_Core_Update_Log_Versions::resolve_action_type($version_before, $version_after, 'update');
 
         $title = self::format_plugin_log_title($action_type, $name, $version_after);
         $message = self::format_plugin_log_message($title, $process_message);
@@ -1610,6 +1731,7 @@ final class Updatronix_Update_Logger {
      * @param string      $trace           Optional call stack trace.
      * @param string      $performed_as    manual or automatic.
      * @param string      $update_context  bulk or single (empty for legacy).
+     * @param string      $event_key       Canonical event key for deduplication.
      * @return void
      */
     private static function log_theme_update(string $theme_slug, string $action, WP_Upgrader $upgrader, string $process_message = '', string $trace = '', string $performed_as = 'manual', string $update_context = '', string $event_key = ''): void {
@@ -1627,7 +1749,7 @@ final class Updatronix_Update_Logger {
             $version_after = $theme->get('Version') ?: '';
         }
 
-        $action_type = $action === 'install' ? 'install' : self::resolve_action_type($version_before, $version_after, 'update');
+        $action_type = $action === 'install' ? 'install' : Updatronix_Core_Update_Log_Versions::resolve_action_type($version_before, $version_after, 'update');
 
         $title = self::format_plugin_log_title($action_type, $name, $version_after);
         $message = self::format_note_like_wp_screen($title, [], $process_message);
