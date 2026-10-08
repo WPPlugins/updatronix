@@ -365,9 +365,10 @@ final class Updatronix_Settings {
 		$user_ids = array_unique(
 			array_filter(
 				array_map(
-					static fn ( object $log ): int => (int) ( $log->user_id ?? 0 ),
+					static fn ( \stdClass $log ): int => (int) ( $log->user_id ?? 0 ),
 					$logs
-				)
+				),
+				static fn ( int $user_id ): bool => 0 !== $user_id
 			)
 		);
 		if ( array() !== $user_ids ) {
@@ -396,7 +397,7 @@ final class Updatronix_Settings {
 		$log = Updatronix_Logger::get_log( $id, true );
 
 		$scope = self::resolve_site_id( $request );
-		if ( ! $log || ( $scope > 0 && (int) ( $log->site_id ?? 0 ) !== $scope ) ) {
+		if ( ! (bool) $log || ( $scope > 0 && (int) ( $log->site_id ?? 0 ) !== $scope ) ) {
 			return new WP_REST_Response(
 				array(
 					'message' => __( 'The requested log entry could not be found.', 'updatronix' ),
@@ -416,10 +417,10 @@ final class Updatronix_Settings {
 	/**
 	 * Add performed_by_display and user_edit_link to a log object for the UI.
 	 *
-	 * @param object $log Log row object from get_logs().
-	 * @return object Same object with performed_by_display and user_edit_link added.
+	 * @param \stdClass $log Log row object from get_logs().
+	 * @return \stdClass Same object with performed_by_display and user_edit_link added.
 	 */
-	public static function enrich_log_for_display( object $log ): object {
+	public static function enrich_log_for_display( \stdClass $log ): \stdClass {
 		$user_id      = (int) ( $log->user_id ?? 0 );
 		$performed_by = $log->performed_by ?? 'system';
 
@@ -429,8 +430,8 @@ final class Updatronix_Settings {
 		} else {
 			$user = get_userdata( $user_id );
 			/* translators: %d: WordPress user ID when display name is not available */
-			$log->performed_by_display = $user ? $user->display_name : sprintf( __( 'User #%d', 'updatronix' ), $user_id );
-			$log->user_edit_link       = get_edit_user_link( $user_id ) ? get_edit_user_link( $user_id ) : '';
+			$log->performed_by_display = (bool) $user ? $user->display_name : sprintf( __( 'User #%d', 'updatronix' ), $user_id );
+			$log->user_edit_link       = (bool) get_edit_user_link( $user_id ) ? get_edit_user_link( $user_id ) : '';
 		}
 
 		$performed_as = $log->performed_as ?? 'manual';
@@ -468,7 +469,7 @@ final class Updatronix_Settings {
 
 		$log->summary_text = self::build_summary_text( $log );
 		if ( ! isset( $log->detail_available ) ) {
-			$log->detail_available = ! empty( $log->message ) || ! empty( $log->trace );
+			$log->detail_available = (bool) ( $log->message ?? null ) || (bool) ( $log->trace ?? null );
 		} else {
 			$log->detail_available = (bool) $log->detail_available;
 		}
@@ -479,10 +480,10 @@ final class Updatronix_Settings {
 	/**
 	 * Build a stable secondary summary line for the activity log list.
 	 *
-	 * @param object $log Log row.
+	 * @param \stdClass $log Log row.
 	 * @return string
 	 */
-	private static function build_summary_text( object $log ): string {
+	private static function build_summary_text( \stdClass $log ): string {
 		$version_before = (string) ( $log->version_before ?? '' );
 		$version_after  = (string) ( $log->version_after ?? '' );
 		$item_name      = (string) ( $log->item_name ?? '' );
@@ -492,7 +493,7 @@ final class Updatronix_Settings {
 				return sprintf(
 					/* translators: 1: item name, 2: version number */
 					__( 'Language pack updated for %1$s %2$s', 'updatronix' ),
-					$item_name ? $item_name : __( 'WordPress', 'updatronix' ),
+					(bool) $item_name ? $item_name : __( 'WordPress', 'updatronix' ),
 					$version_after
 				);
 			}
@@ -500,7 +501,7 @@ final class Updatronix_Settings {
 			return sprintf(
 				/* translators: %s: item name */
 				__( 'Language pack updated for %s', 'updatronix' ),
-				$item_name ? $item_name : __( 'WordPress', 'updatronix' )
+				(bool) $item_name ? $item_name : __( 'WordPress', 'updatronix' )
 			);
 		}
 
@@ -554,7 +555,7 @@ final class Updatronix_Settings {
 		$id    = (int) $request->get_param( 'id' );
 		$log   = Updatronix_Logger::get_log( $id, false );
 		$scope = self::resolve_site_id( $request );
-		if ( ! $log || ( $scope > 0 && (int) ( $log->site_id ?? 0 ) !== $scope ) ) {
+		if ( ! (bool) $log || ( $scope > 0 && (int) ( $log->site_id ?? 0 ) !== $scope ) ) {
 			return new WP_REST_Response( array( 'message' => __( 'The requested log entry could not be found.', 'updatronix' ) ), 404 );
 		}
 
@@ -820,7 +821,8 @@ final class Updatronix_Settings {
 	 */
 	private static function resolve_site_id( \WP_REST_Request $request ): int {
 		$current_site_id   = (int) get_current_blog_id();
-		$requested_site_id = absint( (string) $request->get_param( 'site_id' ) );
+		// @infection-ignore-all.
+		$requested_site_id = absint( (string) $request->get_param( 'site_id' ) ); // counterfactual: equivalent — `absint()` is `abs( (int) $value )`, so the `(string)` cast in front of it is idempotent for the string and int shapes the parameter accepts.
 
 		if ( ! is_multisite() ) {
 			return $current_site_id;

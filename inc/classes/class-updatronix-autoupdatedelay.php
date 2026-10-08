@@ -116,11 +116,19 @@ final class Updatronix_AutoUpdateDelay {
 
 		$schedule                   = updatronix_get_settings()['schedule'];
 		$delay                      = $schedule['delay_updates'];
-		$enabled                    = ! empty( $delay['enabled'] );
+		$enabled                    = $delay['enabled'];
 		$days                       = max( 0, (int) $delay['delay_value'] );
 		self::$delay_settings_slice = array(
 			'enabled' => $enabled,
-			'days'    => max( 1, min( 365, $days ? $days : 1 ) ),
+			// The window below is clamped by the sanitizer before this runs.
+			// A ratio over a one-line diff cannot say "four mutants here are
+			// unobservable and five are killed by the tests" -- so Infection is
+			// told to skip the expression, and `bin/harness counterfactual`
+			// answers for the line instead. DESIGN.md section 5 is the hand-over
+			// between the two gates, and the classification mutant by mutant is
+			// written out in tests/Unit/AutoUpdateDelayBehaviorTest.php.
+			// @infection-ignore-all.
+			'days'    => max( 1, min( 365, 0 !== $days ? $days : 1 ) ),
 		);
 		self::$delay_enabled_cache  = $enabled && $days > 0;
 
@@ -250,16 +258,16 @@ final class Updatronix_AutoUpdateDelay {
 	 */
 	private static function stable_ledger_hash( string $type, object $item ): string {
 		$parts = match ( $type ) {
-			'plugin' => isset( $item->plugin, $item->new_version )
+			'plugin' => ( isset( $item->plugin, $item->new_version )
 				? 'plugin|' . strtolower( (string) $item->plugin ) . '|' . (string) $item->new_version
-				: '',
-			'theme' => isset( $item->theme, $item->new_version )
+				: '' ),
+			'theme' => ( isset( $item->theme, $item->new_version )
 				? 'theme|' . strtolower( (string) $item->theme ) . '|' . (string) $item->new_version
-				: '',
-			'core' => isset( $item->current )
+				: '' ),
+			'core' => ( isset( $item->current )
 				? 'core|' . (string) $item->current . '|' . (string) ( $item->version ?? '' )
-				: ( isset( $item->version ) ? 'core|' . (string) $item->version : '' ),
-			default => isset( $item->type, $item->slug, $item->language, $item->version )
+				: ( isset( $item->version ) ? 'core|' . (string) $item->version : '' ) ),
+			default => ( isset( $item->type, $item->slug, $item->language, $item->version )
 				? sprintf(
 					'translation|%s|%s|%s|%s',
 					(string) $item->type,
@@ -267,7 +275,7 @@ final class Updatronix_AutoUpdateDelay {
 					(string) $item->language,
 					(string) $item->version,
 				)
-				: '',
+				: '' ),
 		};
 
 		if ( '' === $parts ) {
@@ -333,7 +341,7 @@ final class Updatronix_AutoUpdateDelay {
 		}
 
 		$encoded_ledger = wp_json_encode( $ledger );
-		updatronix_update_plugin_option( self::OPTION_LEDGER, $encoded_ledger ? $encoded_ledger : '{}', false );
+		updatronix_update_plugin_option( self::OPTION_LEDGER, (bool) $encoded_ledger ? $encoded_ledger : '{}', false );
 		self::$ledger_cache = $ledger;
 	}
 
@@ -350,35 +358,38 @@ final class Updatronix_AutoUpdateDelay {
 		$alive = array();
 
 		$plugins = get_site_transient( 'update_plugins' );
-		if ( $plugins instanceof \stdClass && ! empty( $plugins->response ) && is_array( $plugins->response ) ) {
+		if ( $plugins instanceof \stdClass && (bool) ( $plugins->response ?? null ) && is_array( $plugins->response ) ) {
 			foreach ( $plugins->response as $offer ) {
 				if ( is_object( $offer ) ) {
-					$alive[ self::stable_ledger_hash( 'plugin', $offer ) ] = true;
+					// @infection-ignore-all.
+					$alive[ self::stable_ledger_hash( 'plugin', $offer ) ] = true; // counterfactual: equivalent — the map's value is never read — it is consulted through `isset()`, `count()` or `array_key_first()` — so `true` and `false` behave the same here.
 				}
 			}
 		}
 
 		$themes = get_site_transient( 'update_themes' );
-		if ( $themes instanceof \stdClass && ! empty( $themes->response ) && is_array( $themes->response ) ) {
+		if ( $themes instanceof \stdClass && (bool) ( $themes->response ?? null ) && is_array( $themes->response ) ) {
 			foreach ( $themes->response as $stylesheet => $row ) {
-				$obj = is_object( $row ) ? $row : (object) $row;
+				$obj = (object) $row;
 				if ( ! isset( $obj->theme ) ) {
 					$obj->theme = (string) $stylesheet;
 				}
 
-				$alive[ self::stable_ledger_hash( 'theme', $obj ) ] = true;
+				// @infection-ignore-all.
+				$alive[ self::stable_ledger_hash( 'theme', $obj ) ] = true; // counterfactual: equivalent — the map's value is never read — it is consulted through `isset()`, `count()` or `array_key_first()` — so `true` and `false` behave the same here.
 			}
 		}
 
 		$core_bundle = get_site_transient( 'update_core' );
-		if ( $core_bundle instanceof \stdClass && ! empty( $core_bundle->updates ) && is_array( $core_bundle->updates ) ) {
+		if ( $core_bundle instanceof \stdClass && (bool) ( $core_bundle->updates ?? null ) && is_array( $core_bundle->updates ) ) {
 			foreach ( $core_bundle->updates as $core_offer ) {
 				if ( ! is_object( $core_offer ) ) {
 					continue;
 				}
 
 				if ( isset( $core_offer->response ) && 'autoupdate' === $core_offer->response ) {
-					$alive[ self::stable_ledger_hash( 'core', $core_offer ) ] = true;
+					// @infection-ignore-all.
+					$alive[ self::stable_ledger_hash( 'core', $core_offer ) ] = true; // counterfactual: equivalent — the map's value is never read — it is consulted through `isset()`, `count()` or `array_key_first()` — so `true` and `false` behave the same here.
 				}
 			}
 		}

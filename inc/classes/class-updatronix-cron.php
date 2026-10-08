@@ -115,7 +115,7 @@ final class Updatronix_Cron {
 			return;
 		}
 
-		if ( updatronix_get_plugin_transient( self::SELF_HEAL_TRANSIENT ) ) {
+		if ( (bool) updatronix_get_plugin_transient( self::SELF_HEAL_TRANSIENT ) ) {
 			return;
 		}
 
@@ -129,7 +129,7 @@ final class Updatronix_Cron {
 	 * @return void
 	 */
 	public static function schedule_if_needed(): void {
-		if ( wp_next_scheduled( self::HOOK_CLEANUP ) ) {
+		if ( (bool) wp_next_scheduled( self::HOOK_CLEANUP ) ) {
 			return;
 		}
 
@@ -240,7 +240,7 @@ final class Updatronix_Cron {
 	private static function apply_schedule_recurrence( string $recurrence, string $time ): void {
 		wp_clear_scheduled_hook( self::HOOK_WP_CRON_CORE_VERSION_CHECK );
 		$timestamp = updatronix_next_update_check_timestamp( $recurrence, $time );
-		wp_schedule_event( (int) $timestamp, $recurrence, self::HOOK_WP_CRON_CORE_VERSION_CHECK );
+		wp_schedule_event( $timestamp, $recurrence, self::HOOK_WP_CRON_CORE_VERSION_CHECK );
 	}
 
 	/**
@@ -316,7 +316,7 @@ final class Updatronix_Cron {
 
 		$time      = $schedule['update_check']['time'];
 		$timestamp = updatronix_next_update_check_timestamp( $recurrence, $time );
-		wp_schedule_event( (int) $timestamp, $recurrence, self::HOOK_WP_CRON_CORE_VERSION_CHECK );
+		wp_schedule_event( $timestamp, $recurrence, self::HOOK_WP_CRON_CORE_VERSION_CHECK );
 		self::sync_core_update_crons_with_schedule();
 	}
 
@@ -330,7 +330,7 @@ final class Updatronix_Cron {
 			return;
 		}
 
-		if ( updatronix_get_plugin_transient( self::UPDATE_CHECK_HEAL_TRANSIENT ) ) {
+		if ( (bool) updatronix_get_plugin_transient( self::UPDATE_CHECK_HEAL_TRANSIENT ) ) {
 			return;
 		}
 
@@ -363,15 +363,16 @@ final class Updatronix_Cron {
 	 *
 	 * @since 1.1.1
 	 * @param null|false|\WP_Error $pre   Short-circuit value. Null to proceed, false to block.
-	 * @param object               $event {
+	 * @param \stdClass            $event {
 	 *     @type string       $hook      Action hook.
 	 *     @type int          $timestamp Unix timestamp (UTC).
 	 *     @type string|false $schedule  Recurrence slug, or false for single events.
 	 *     @type array        $args      Event arguments.
 	 * }
-	 * @return null|false Null to allow the event, false to block.
+	 * @return null|false|\WP_Error Null to allow the event, false to block,
+	 *                           or the error the caller passed in.
 	 */
-	public static function block_single_contamination( $pre, $event ): mixed {
+	public static function block_single_contamination( $pre, \stdClass $event ): mixed {
 		if ( null !== $pre ) {
 			return $pre;
 		}
@@ -474,7 +475,7 @@ final class Updatronix_Cron {
 			'update_check_next_scheduled' => ( false !== $next ) ? $next : false,
 			'wp_cron_disabled'            => defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON,
 			'timezone_string'             => (string) wp_timezone_string(),
-			'schedule_driver'             => $unified ? 'updatronix' : 'wordpress',
+			'schedule_driver'             => $unified ? 'updatronix' : 'WordPress',
 			'unified_schedule_active'     => $unified,
 		);
 	}

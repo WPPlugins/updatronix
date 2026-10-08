@@ -4,15 +4,15 @@
  *
  * @package   updatronix
  * @link      https://github.com/quentin-ld/updatronix/
- * @author    --Q--
- * @copyright 2024-2026 --Q--
+ * @author    Quentin Le Duff (--Q--)
+ * @copyright 2024-2027 Quentin Le Duff (--Q--)
  * @license   GPL v2 or later
  *
  * Plugin Name: Updatronix - Update Manager Enhanced
  * Description: Enhanced Update Manager for WordPress. Monitor every change, control all updates, and fine-tune your website maintenance flow.
- * Version: 1.1.6
+ * Version: 1.2.0
  * Plugin URI: https://wordpress.org/plugins/updatronix/
- * Author: --Q--
+ * Author: Quentin Le Duff (--Q--)
  * Author URI: https://profiles.wordpress.org/quentinldd/
  * Text Domain: updatronix
  * Domain Path: /languages/
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Plugin version (must match Version header above; used for DB schema version). */
-define( 'UPDATRONIX_VERSION', '1.1.6' );
+define( 'UPDATRONIX_VERSION', '1.2.0' );
 
 define( 'UPDATRONIX_PLUGIN_FILE', __FILE__ ); // Absolute path to this file.
 define( 'UPDATRONIX_PLUGIN_DIR', plugin_dir_path( __FILE__ ) ); // Plugin root directory with trailing slash.
@@ -69,7 +69,7 @@ add_action( 'network_admin_notices', 'updatronix_activation_subsite_notice' );
  * @return void
  */
 function updatronix_activation_subsite_notice(): void {
-	if ( ! updatronix_get_plugin_option( 'updatronix_activation_subsite_skipped', '' ) ) {
+	if ( ! (bool) updatronix_get_plugin_option( 'updatronix_activation_subsite_skipped', '' ) ) {
 		return;
 	}
 
@@ -121,7 +121,7 @@ function updatronix_activate(): void {
 	// cap is only meaningful on single-site installs (access is super-admin-gated otherwise).
 	if ( ! is_multisite() ) {
 		$role = get_role( 'administrator' );
-		if ( $role ) {
+		if ( (bool) $role ) {
 			$role->add_cap( UPDATRONIX_CAP_MANAGE );
 		}
 		updatronix_update_plugin_option( 'updatronix_cap_migrated', '1', false );
