@@ -1,78 +1,83 @@
-=== Updatronix - Update Manager Enhanced ===
+=== Updatronix – Update Manager Enhanced ===
 Contributors: quentinldd
 Donate link: https://buymeacoffee.com/quentinld
-Tags: updates, auto-update, maintenance, security, audit-log
+Tags: updates, auto-updates, update-log, maintenance, multisite
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 1.2.0
+Stable tag: 2.0.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-WordPress updates made easy. Monitor every change, control all updates, and fine-tune your maintenance workflow.
+Update WordPress without fear. Monitor every change, take precise control over all updates, schedule on your terms.
 
 == Description ==
 
-WordPress applies your updates, but it keeps no record of them. Not what, not when, not how. Updatronix adds two layers to the native system: one for monitoring, one for control.
+Updating WordPress should not feel like a gamble.
 
-Updatronix is built on WordPress's own update engine, everything keeps working exactly as WordPress intends. It simply adds the monitoring and control you're missing: a clear record of every update, and every automatic update setting on one page.
+WordPress keeps your site updated, but it does not keep a clear record of what changed. Updatronix adds that record and puts the automatic update settings on one screen. You see the version before and after, what started the update, how it ended, and why it was allowed, held, or blocked.
 
-= Built for every user in their diversity of needs =
+It uses WordPress's own update engine. It does not replace the updater.
 
-* **Solo site owners:** Keep your site up to date with peace of mind. You'll always know what changed.
-* **Freelancers:** When a client asks what you did, the answer is right there.
-* **Developers:** Real control over automatic updates and scheduling, with the full detail behind every event.
-* **Agencies:** The same update policy you trust, running on every client site, each with its own log.
+= What you get =
 
-== Features ==
+**A clear record.** Every update that runs through WordPress's updater is logged: core, plugins, themes, and translations. Open a row for the versions, trigger, result, and decision. Filter, search, and export when you need it.
 
-= Update logs =
+**One place to control automatic updates.** Core, plugins, themes, and translations are on one screen. The Plugins, Themes, and Updates screens also show whether an item updates automatically.
 
-Every core, plugin, theme, and translation update is logged with its before and after versions, what triggered it, and how it ended. If something goes wrong, you have a precise starting point instead of a guess.
+**A schedule that fits your site.** Choose how often WordPress checks for updates and the time of day. Hold new releases for up to 365 days, so a release has time to settle. Updates stay automatic; they are deferred. A delay also delays fixes, so choose a window that matches your risk.
 
-Filter the log however you like and export it in one click — handy for maintenance reports.
+**Update emails that reach the right person.** Route update emails to the technical manager, or turn them off if the log is enough. Recovery mode emails stay on.
 
-= Auto-updates =
+**A report you can share.** Export a plain-text report for a maintenance ticket, a client email, or your own records.
 
-Automatic update settings are scattered across several places in WordPress. Updatronix brings them together on one page: core, plugins, themes, and translations.
+= What it doesn't do =
 
-= Schedule =
+Updatronix is not a backup plugin. It gives you the record and the controls; keep a backup and a recovery procedure you trust.
 
-Choose how often WordPress checks for updates and the time of day. Hold new releases for a few days, so unstable builds get fixed before they reach you.
+= Who it is for =
 
-= Settings =
+* **Solo site owners:** Know what changed and when, without reading code.
+* **Freelancers:** Show a client exactly what you did, with versions and results.
+* **Developers and agencies:** Keep a clear record on each site.
 
-Set how long the log is kept, route WordPress update emails to the right address, or turn them off entirely. Recovery mode emails stay on, so you won't lock yourself out.
+= Updatronix 3000 =
 
-== Updatronix 3000 ==
+Updatronix 3000 is the Pro edition. It adds automation when a site needs it:
 
-**Updatronix 3000** is the Pro edition of Updatronix. **Update Shield** checks every automatic update against your WordPress and PHP versions before it runs, so an incompatible automatic update won't break your site. More is on the roadmap: Update Flow, Development Tools, Advanced Exports, Queue List, and White Label. One license, one site, updates for life.
+* **Update Shield** checks WordPress and PHP versions before an automatic update and blocks a detected mismatch.
+* **Version Lock** keeps automatic updates off for Git, SVN, Mercurial, and Bazaar checkouts and for Composer-managed items.
+* **Update Flow** runs updates in the order you set.
+* **One automatic pass** updates one item at a time with WordPress's own updater.
+* **Structured exports, white label, and developer tools.** CSV, JSON, and XML exports; your name, logo, and colors on the screens and emails; hooks, functions, and a REST API.
 
-== Privacy ==
+Updatronix 3000 requires the free Updatronix plugin. A license covers one site or one multisite network.
 
-Nothing leaves your site. No analytics, no telemetry, no third-party calls. Updatronix reads from WordPress and writes to your site's storage, and that's the whole network footprint.
+= Privacy =
 
-== Accessibility ==
+The free plugin sends no analytics, no telemetry, and no calls to our servers. Logs and settings stay in your site's database. It uses WordPress's own APIs to show plugin and theme details; those requests go to WordPress.org.
 
-Updatronix aims to be fully accessible to all of its users. If you run into a problem, open a support thread on the plugin page and it'll get fixed.
+Updatronix 3000 checks its license with our server. That request carries the license key and the site domain. The license server is hosted in France. See the [privacy policy](https://holdmywp.com/en/privacy-policy/) for details.
 
-== Multisite Support ==
+= Accessibility =
 
-Updatronix supports multisite networks. Network-activate it once and manage settings, update history, schedule, and email controls from the Network Admin, with one unified update log.
+We want Updatronix to work for everyone. If you find an accessibility problem, open a support thread and we will look at it.
 
 == Screenshots ==
 
-1. Update logs: The chronological view, with status, trigger, and version change for every entry.
-2. Update logs: Filtering controls in action, with active filter tags and a reset option.
-3. Update logs: The export modal — filter summary, merge option, column selection, and generated report.
-4. Update logs: The export modal — plain-text report output with copy options.
-5. Update logs: A single entry expanded to show its full detail.
-6. Update logs: The delete confirmation dialog for a single log entry.
-7. Auto-updates: Core update mode, translation toggle, and per-theme controls with status, version, and description columns.
-8. Auto-updates: Per-plugin controls with status, version, and description columns.
-9. Schedule: Recurrence, preferred time of day, next run preview, and the delay duration setting.
-10. Settings: Logging toggle, retention period, and email notification routing.
-11. Settings: Disable-all-emails option.
+1. Update logs: A held update and a failed update, with the version change and the result.
+2. Update logs: The filter menu, with the filters for the log fields.
+3. Update logs: A failed entry expanded to show what happened.
+4. Update logs: The export dialog, with the generated report.
+5. Auto updates: Core update mode, translation toggle, and per-theme controls with status and version.
+6. Auto updates: Per-plugin controls with status, version, and description.
+7. Schedule: Recurrence, preferred time, next run, and the 3-day hold.
+8. Health: The update checks, with the action for the one that needs attention.
+9. Settings: Logging, retention, email routing, and the uninstall data choice.
+10. Multisite: The network update log, with the blue mark on the rail.
+11. Updatronix 3000: Update Shield, with Version Lock and the behavior on an incompatible update.
+12. Updatronix 3000: Update Flow, with a dependency chain that updates analytics and SEO before core.
+13. Updatronix 3000: White label, with your brand name, logo, and colors on the screens.
 
 == Installation ==
 
@@ -80,57 +85,94 @@ Updatronix supports multisite networks. Network-activate it once and manage sett
 2. Activate the plugin from the Plugins screen.
 3. Open **Tools → Updatronix** (or **Dashboard → Update logs**) to see the history and adjust the settings.
 
-Activation creates the log table and schedules a daily cleanup. Deactivation cancels the cleanup but leaves your data alone. Deletion removes everything. On multisite, network-activate the plugin from the Network Admin; its data lives at the network level.
-
-== Support ==
-
-Questions? Open a thread on the [support forum](https://wordpress.org/support/plugin/updatronix/).
-
-If Updatronix helps you, [leave a review](https://wordpress.org/plugins/updatronix/#reviews) and tell your friends. You can also sponsor development through [GitHub Sponsors](https://github.com/sponsors/quentin-ld/dashboard).
+Activation creates the log table and schedules a daily cleanup. Deactivation cancels the cleanup but keeps your data. Deletion removes the data only if you turn on **Delete all data on uninstall** in Settings. On multisite, network-activate the plugin from the Network Admin; its data lives at the network level.
 
 == Frequently Asked Questions ==
 
 = Where do I see the history of updates on my site? =
 
-Open **Tools → Updatronix**. The first tab is the log: date, item, version change, and outcome. Click any row to see the full detail. Logging is on by default.
+Open **Tools → Updatronix**. The first tab is the log. It shows the date, the item, the version change, and the result. Open a row to see the decision behind it.
+
+= What happens if an update fails? =
+
+Updatronix records the item, the version before the update, the version it tried to install, and the WordPress error. Open the entry to see it. Keep a backup and a recovery procedure you trust.
 
 = Can I export my update log? =
 
-Yes. Filter the log however you like, then click **Export logs**. You get a clean report you can drop into an email to your team, a client, or whoever you've called in to help.
+Yes. Filter or search the log, then click **Export logs**. The free plugin writes a plain-text report. Updatronix 3000 adds CSV, JSON, and XML.
 
 = Can I turn off WordPress update notification emails completely? =
 
-Yes. In **Settings**, turn on **Disable all update notification emails**. Recovery mode emails are deliberately kept on: without them, you could lock yourself out of your own site.
+Yes. In **Settings**, turn on **Disable all update notification emails**. Recovery mode emails stay on, so you can still recover a locked site.
 
 = Can I delay automatic updates? =
 
-Yes. In **Schedule**, enable **Delay updates** and choose how many days WordPress should wait after a release appears. Updates stay automatic; they're simply deferred, so unstable builds get fixed before they reach you.
+Yes. In **Schedule**, enable **Delay updates** and choose 0 to 365 days. At 0, the hold is off. Updates stay automatic; they are deferred. A delay gives a release time to settle, but it also delays fixes, so choose a window that matches the risk of your site.
+
+= Does Updatronix check whether an update is compatible with my site? =
+
+The free plugin records what happened and shows what is waiting or held. Updatronix 3000 adds **Update Shield**, which checks an automatic update against the WordPress and PHP versions declared by the update and blocks a detected mismatch. It does not test plugin or theme interactions.
 
 = Does Updatronix work with my plugins, themes, and host? =
 
-Yes. Updatronix hooks into the same update pipeline WordPress already runs, so everything that updates through the standard system gets logged, whether it comes from WordPress.org, a private source, or your host's mirror.
+Yes. Updatronix uses WordPress's own update engine, so it works with plugins, themes, and hosts that follow WordPress's update conventions and coding standards.
 
 = Does Updatronix replace WordPress's native update system? =
 
-No. Updatronix builds on WordPress's update engine without replacing it. Everything that goes through the standard update system keeps working exactly as before; Updatronix logs and manages, nothing more.
-
-= Can Updatronix undo a failed update? =
-
-No, and that's not its purpose. When an update fails, Updatronix captures the WordPress error and the version snapshot before WordPress moves on. That's the data you need to recover by hand, or to hand to your host's support. For extra peace of mind, schedule updates right after a backup.
+No. It adds a log and controls around the update engine WordPress already uses. The update process itself is unchanged.
 
 = Where does my data go? =
 
-Nowhere. Logs and settings stay on your site. The plugin makes no outbound network calls of its own: every API it touches is one WordPress was already going to call without it.
+Logs and settings stay in your site's database. The free plugin sends no analytics, no telemetry, and no calls to our servers. Updatronix 3000 checks its license with our server using the key and site domain; the server is hosted in France.
 
 = How long are log entries kept? =
 
-Up to you. In **Settings**, set the retention window between 1 and 365 days. The default is 90 days; a daily cleanup drops anything older.
+From 1 to 365 days. The default is 90. A daily cleanup removes older entries.
 
 = Does Updatronix work on multisite? =
 
-Yes. Network-activate Updatronix and manage everything as a Super Admin from the Network Admin. Settings, schedule, email controls, and update history are shared across every site in one unified log.
+Yes. Network-activate Updatronix and manage settings, schedule, email controls, and update history from the Network Admin. The log records the site ID for each update.
+
+= Do I need Updatronix 3000? =
+
+No. Updatronix 3000 is for sites that need automation: compatibility checks, version locks, update order, one automatic pass, structured exports, white label, and developer tools. The free plugin works on its own.
+
+== Support ==
+
+Questions? Open a thread on the [support forum](https://wordpress.org/support/plugin/updatronix/).
+
+If Updatronix helps you, [leave a review](https://wordpress.org/plugins/updatronix/#reviews) and tell your friends. You can also sponsor development through [GitHub Sponsors](https://github.com/sponsors/quentin-ld) or [buy the author a coffee](https://buymeacoffee.com/quentinld).
 
 == Changelog ==
+
+= 2.0.1 =
+* Documentation: Update documentation and screenshots.
+
+= 2.0.0 =
+* New: Each log entry records the decision behind an update and the pass or chain it belonged to; old rows show "Legacy - reason not recorded".
+* New: Schedule keeps the check frequency, preferred time, and a hold of up to 365 days; the screen shows the WordPress default instead of an empty field.
+* New: Export the log as a plain-text report, with Date optional and Element and Version always included.
+* New: The admin uses the WordPress Design System with a dark rail, eleven destinations, one header per screen, one save button, and reduced-motion support; the rail shows the blue mark, or the 3000 mark while Pro is active.
+* New: The Updatronix 3000 destination shows what the Pro edition includes and links to its plugin page.
+* Improvement: The Plugins, Themes, and Updates screens show auto-update status and a short next-pass summary, and keep their icons and names when the schedule notice replaces the native text.
+* Improvement: WP-Cron warnings move to Health, which explains when the alert can be ignored, and the auto-update estimate stays accurate with WP-Cron disabled.
+* Fix: Theme details no longer fail on the changelog request, Cmd/Ctrl+S saves dirty screens without opening the browser dialog, Health centers its empty state, and Settings no longer repeats its save and email notes.
+* Documentation: Refresh the short description, the banner, and the WordPress.org screenshots.
+* Note: Updatronix 3000 0.8.0 runs one automatic pass and drops the legacy queue table; back up the database before upgrading, because queue rows are not migrated.
+* Dev: `updatronix_log_decision_layer_enabled` and `updatronix_native_update_time_enabled` control the decision layer and native update time.
+* Compatibility: WordPress 6.2 or later and PHP 8.1 or later.
+
+= 1.3.0 =
+* Fix: Chunked exports no longer return HTTP 500 and discard their transient on a continuation request.
+* Fix: Chunked exports advance past unrenderable rows, enforce a server-side chunk cap, and honour the wall-clock limit.
+* Fix: Log redaction covers license_key and api_key parameters, Bearer tokens, and short log fields.
+* Fix: A pre-install callback no longer raises a TypeError when WordPress passes a WP_Error.
+* Fix: Cron self-heal no longer runs on unauthenticated admin-ajax requests, and unified scheduling no longer rewrites the cron option on every request.
+* Fix: Multisite uninstall only destroys network data from the Network Admin or WP-CLI.
+* Fix: The subsite activation notice is only consumed by a network administrator.
+* Fix: Capability migration no longer writes role state on unauthenticated front-end requests.
+* Fix: Log messages strip markup after decoding entities, and redirect-based failure logging requires the real update-core.php path.
+* Dev: The logs table check escapes LIKE wildcards, caches per blog, and only records the schema version when the table exists.
 
 = 1.2.0 =
 * Security: Harden security.
@@ -218,6 +260,9 @@ Yes. Network-activate Updatronix and manage everything as a Super Admin from the
 * Add: Initial release of Updatronix.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Back up your database first. The update log schema only adds columns and indexes, and existing rows stay in place. If you also run Updatronix 3000, 0.8.0 drops its legacy queue table; queue rows are not migrated. The update log remains the history.
 
 = 1.1.3 =
 On sites with automatic update delay enabled, a bug could interrupt the scheduled update process. This version fix it.
