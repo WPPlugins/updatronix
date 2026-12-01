@@ -1,10 +1,10 @@
-=== Updatronix – Update Manager Enhanced ===
+=== Updatronix - Update Manager Enhanced ===
 Contributors: quentinldd
 Donate link: https://buymeacoffee.com/quentinld
 Tags: updates, auto-updates, update-log, maintenance, multisite
 Requires at least: 6.2
-Tested up to: 7.1
-Stable tag: 2.0.1
+Tested up to: 7.2
+Stable tag: 2.0.2
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -40,6 +40,13 @@ Updatronix is not a backup plugin. It gives you the record and the controls; kee
 * **Solo site owners:** Know what changed and when, without reading code.
 * **Freelancers:** Show a client exactly what you did, with versions and results.
 * **Developers and agencies:** Keep a clear record on each site.
+
+= Documentation =
+
+The full documentation is maintained in the plugin repository, in English and French:
+[github.com/quentin-ld/updatronix/tree/main/docs](https://github.com/quentin-ld/updatronix/tree/main/docs)
+
+It covers the Free guide, the Updatronix 3000 guide, the WordPress update system developer reference, the Engineering Documentation Library, and the developer API.
 
 = Updatronix 3000 =
 
@@ -144,6 +151,11 @@ Questions? Open a thread on the [support forum](https://wordpress.org/support/pl
 If Updatronix helps you, [leave a review](https://wordpress.org/plugins/updatronix/#reviews) and tell your friends. You can also sponsor development through [GitHub Sponsors](https://github.com/sponsors/quentin-ld) or [buy the author a coffee](https://buymeacoffee.com/quentinld).
 
 == Changelog ==
+
+= 2.0.2 =
+* Compatibility: Tested up to WordPress 7.2.
+* Improvement: Update the bundled WordPress Design System packages to the versions shipped with WordPress 7.2.
+* Fix: A failed update check now reports the connection error instead of returning an empty REST response.
 
 = 2.0.1 =
 * Documentation: Update documentation and screenshots.
